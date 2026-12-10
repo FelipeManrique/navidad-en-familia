@@ -252,10 +252,12 @@
     return true;
   }
   $('rehacer').onclick = deshacerSorteo;
-  $('nuevoSorteo').onclick = () => {
-    if (!estado.enlaces) { abrirMenu(false); return toast('Todavía no hay sorteo. Cargá la lista y tocá Sortear.'); }
-    if (!Object.keys(estado.enviados).length && !confirm('¿Empezar un sorteo nuevo? La lista de participantes se mantiene.')) return;
-    if (deshacerSorteo()) { abrirMenu(false); scrollTo(0, 0); toast('Listo. Revisá la lista y tocá Sortear.'); }
+  $('nuevoSorteo').onclick = () => {          // desde cero: personas nuevas. El título y el estilo quedan.
+    if (estado.gente.length && !confirm('¿Empezar un sorteo nuevo? Se borran todos los participantes y el sorteo actual.')) return;
+    estado.gente = []; estado.enlaces = null; estado.enviados = {};
+    $('pegado').value = ''; $('form').reset(); cerrarRevision();
+    guardar(); pintar(); abrirMenu(false); scrollTo(0, 0);
+    toast('Listo. Cargá los participantes nuevos.');
   };
   $('quitarTodos').onclick = () => {
     if (!confirm('¿Quitar a los ' + estado.gente.length + ' participantes?')) return;

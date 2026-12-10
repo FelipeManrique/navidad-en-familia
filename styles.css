@@ -256,3 +256,7 @@ html:root[data-estilo="navidad"] {
   animation: nevar 12s linear infinite; }
 @keyframes nevar { to { transform: translateY(200px); } }
 @media (prefers-reduced-motion: reduce) { .nieve { animation: none; } }
+
+/* aviso: letra blanca sobre fondo oscuro en los dos estilos */
+.toast, .toast span { color: #fff; }
+.toast { background: #1F1F22; }
