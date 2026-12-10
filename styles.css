@@ -1,4 +1,4 @@
-/* Amigo Invisible — Copyright (c) 2026 Felipe Manrique. Todos los derechos reservados. */
+/* Navidad en familia — Copyright (c) 2026 Felipe Manrique. Todos los derechos reservados. */
 /* Paleta personal (iOS system + aurora + Liquid Glass). Fuente de verdad: ~/Developer/finanzas-voz/styles.css */
 :root {
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -175,7 +175,7 @@ input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-/* ---------- Amigo Invisible ---------- */
+/* ---------- App ---------- */
 :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --accent: #C8102E; }
 .topbar h1 { text-align: center; }
 #form { display: grid; gap: 8px; }
@@ -198,21 +198,54 @@ textarea { resize: vertical; }
 .leida .t { grid-column: 1; }
 .leida .enlace { grid-column: 2; grid-row: 1 / span 2; }
 
-/* ---------- Navidad (misma paleta en claro y oscuro) ---------- */
-:root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) {
-  --bg: #0F3D2E; --accent: #B3122B; --oro: #F2C14E;
+/* ---------- común a los dos estilos ---------- */
+html:root { color-scheme: light; }
+main { position: relative; z-index: 1; }
+.cabecera { position: relative; z-index: 1; text-align: center; color: var(--tinta); padding: calc(env(safe-area-inset-top) + 28px) 56px 0; }
+.cabecera h1 { margin: 4px 0 0; font-size: 32px; line-height: 38px; color: var(--titulo); overflow-wrap: anywhere; }
+.cabecera .sub { margin: 4px 0 0; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+.adornos { margin: 0; font-size: 22px; }
+.aviso { color: var(--tinta); }
+.card { border: 2px solid var(--borde); }
+.regalo { border-width: 3px; }
+.regalo h2 { font-size: 42px; line-height: 1.1; font-weight: 900; text-transform: uppercase; color: var(--accent); }
+.elegido { font-size: 52px; line-height: 1.1; font-weight: 900; text-transform: uppercase; color: #fff; background: var(--accent); border: 3px solid var(--borde); border-radius: 18px; padding: 18px 12px; width: 100%; margin: 4px 0; }
+.pesebre { width: 100%; height: auto; display: block; }
+.versiculo { font-family: ui-serif, "New York", Georgia, serif; font-style: italic; font-size: 17px; color: var(--label-2); }
+.versiculo small { display: block; font-style: normal; }
+.cambiar { justify-self: start; padding: 0; min-height: 32px; font-size: 14px; }
+
+/* ---------- menú lateral ---------- */
+.hamburguesa { position: absolute; left: 8px; top: calc(env(safe-area-inset-top) + 22px); width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--tinta); }
+.hamburguesa svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.velo { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.45); }
+.menu { position: fixed; z-index: 21; top: 0; bottom: 0; left: 0; width: min(310px, 85vw); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: calc(env(safe-area-inset-top) + 16px) 16px 16px; background: var(--glass-card); color: var(--label); transform: translateX(-105%); transition: transform .3s var(--ease); }
+.menu.abierto { transform: none; box-shadow: var(--shadow-card); }
+.menu h2 { margin: 0; }
+.menu fieldset { border: 0; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.menu legend { padding: 0 0 8px; }
+.opcion { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 14px; background: var(--fill); }
+.opcion input { width: 20px; height: 20px; accent-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
+
+/* ---------- estilo Estándar ---------- */
+html:root[data-estilo="estandar"] {
+  --bg: #F2F2F7; --accent: #0066CC; --borde: transparent; --tinta: #1C1C1E; --titulo: #1C1C1E;
+  --label: #1C1C1E; --label-2: #55555A; --fill: #ECECF1; --separator: #DCDCE1;
+  --glass-card: #FFFFFF; --shadow-card: 0 8px 24px rgba(0,0,0,.08);
+  --aurora-1: transparent; --aurora-2: transparent; --aurora-3: transparent;
+}
+[data-estilo="estandar"] :is(.luces, .nieve, .adornos, .pesebre, .versiculo) { display: none; }
+
+/* ---------- estilo Navidad ---------- */
+html:root[data-estilo="navidad"] {
+  --bg: #0F3D2E; --accent: #B3122B; --borde: #F2C14E; --tinta: #FFF8EC; --titulo: #F2C14E;
   --label: #1F2A24; --label-2: #4E5B53; --fill: #F1E7D3; --separator: #E2D3B4;
   --glass-card: #FFF8EC; --shadow-card: 0 12px 32px rgba(0,0,0,.28);
   --aurora-1: rgba(179,18,43,.35); --aurora-2: rgba(242,193,78,.14); --aurora-3: rgba(46,125,84,.45);
-  color-scheme: light;
 }
-html { color-scheme: light; }
-.card { border: 2px solid var(--oro); }
-main { position: relative; z-index: 1; }
-.cabecera { position: relative; z-index: 1; text-align: center; color: #FFF8EC; padding: calc(env(safe-area-inset-top) + 28px) 16px 0; }
-.cabecera h1 { margin: 4px 0 0; font-family: ui-serif, "New York", Georgia, serif; font-size: 34px; line-height: 40px; color: var(--oro); overflow-wrap: anywhere; }
-.cabecera .sub { margin: 4px 0 0; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; }
-.adornos { margin: 0; font-size: 26px; }
+[data-estilo="navidad"] .cabecera h1 { font-family: ui-serif, "New York", Georgia, serif; }
+[data-estilo="navidad"] .regalo .emoji { display: none; }
 .luces { position: absolute; top: env(safe-area-inset-top); left: 0; right: 0; height: 16px;
   background: radial-gradient(circle at 12px 9px, #FF4B4B 5px, transparent 6px) 0 0 / 96px 16px,
     radial-gradient(circle at 36px 9px, #F2C14E 5px, transparent 6px) 0 0 / 96px 16px,
@@ -224,8 +257,3 @@ main { position: relative; z-index: 1; }
   animation: nevar 12s linear infinite; }
 @keyframes nevar { to { transform: translateY(200px); } }
 @media (prefers-reduced-motion: reduce) { .nieve { animation: none; } }
-.aviso { color: #FFF8EC; }
-.regalo { border-width: 3px; }
-.regalo h2 { font-size: 42px; line-height: 1.1; font-weight: 900; text-transform: uppercase; color: var(--accent); }
-.elegido { font-size: 52px; line-height: 1.1; font-weight: 900; text-transform: uppercase; color: #FFF8EC; background: var(--accent); border: 3px solid var(--oro); border-radius: 18px; padding: 18px 12px; width: 100%; margin: 4px 0; }
-.cambiar { justify-self: start; padding: 0; min-height: 32px; font-size: 14px; }

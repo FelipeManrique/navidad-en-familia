@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Amigo Invisible — Copyright (c) 2026 Felipe Manrique. Todos los derechos reservados. -->
-<html lang="es-AR">
+<!-- Navidad en familia — Copyright (c) 2026 Felipe Manrique. Todos los derechos reservados. -->
+<html lang="es-AR" data-estilo="navidad">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#0F3D2E" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Amigo Invisible">
+<meta name="apple-mobile-web-app-title" content="Navidad en familia">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Amigo Invisible</title>
-<meta property="og:title" content="🎄 Tu Amigo Invisible">
-<meta property="og:image" content="https://felipemanrique.github.io/amigo-invisible/icons/icon-512.png">
+<title>Navidad en familia</title>
+<meta property="og:title" content="🌟 Tenés una tarjeta">
+<meta property="og:image" content="https://felipemanrique.github.io/navidad-en-familia/icons/icon-512.png">
 <meta property="og:description" content="Tocá para ver a quién le regalás. Es secreto.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
@@ -29,17 +29,16 @@
   <div class="nieve" aria-hidden="true"></div>
   <header class="cabecera">
     <div class="luces" aria-hidden="true"></div>
-    <p class="adornos" aria-hidden="true">🎄 ⭐ 🎄</p>
+    <button class="hamburguesa" id="abrirMenu" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <p class="adornos" aria-hidden="true">✨ ⭐ ✨</p>
     <h1 id="encabezado">Navidad en familia</h1>
-    <p class="sub">Amigo Invisible</p>
+    <p class="sub">Sorteo de regalos</p>
   </header>
 
   <!-- Organizador -->
   <main id="organizar" hidden>
-    <section class="card">
-      <label for="tituloEvento"><strong>Título</strong> <span class="muted">(lo podés cambiar)</span></label>
-      <input type="text" id="tituloEvento" maxlength="40" placeholder="Navidad en familia">
-    </section>
     <section class="card" id="alta">
       <h2>¿Quiénes juegan?</h2>
       <label for="pegado" class="muted">Pegá tu lista con nombres y números. Si varios comparten número, ponelos juntos.</label>
@@ -72,20 +71,68 @@
   <main id="revelar" hidden>
     <section class="card regalo">
       <div class="emoji" aria-hidden="true">🎁</div>
+      <svg class="pesebre" viewBox="0 0 320 200" role="img" aria-label="Pesebre: la Virgen María, San José y el Niño Jesús bajo la estrella de Belén">
+        <rect width="320" height="200" rx="16" fill="#14234B"/>
+        <g fill="#FFF8EC"><circle cx="28" cy="28" r="1.8"/><circle cx="66" cy="52" r="1.2"/><circle cx="108" cy="20" r="1.5"/><circle cx="222" cy="24" r="1.2"/><circle cx="262" cy="50" r="1.8"/><circle cx="296" cy="22" r="1.2"/><circle cx="40" cy="88" r="1.2"/><circle cx="288" cy="92" r="1.4"/></g>
+        <path d="M160 4l5 19 19 5-19 5-5 30-5-30-19-5 19-5z" fill="#F7D36B"/>
+        <path d="M146 14l28 28M174 14l-28 28" stroke="#F7D36B" stroke-width="2" stroke-linecap="round"/>
+        <path d="M0 168q80-22 160-8t160-4v28a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#6B4A2B"/>
+        <path d="M48 98L160 56l112 42" fill="none" stroke="#9A6A3A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M64 96v78M256 96v78" stroke="#7A5230" stroke-width="8" stroke-linecap="round"/>
+        <!-- María -->
+        <path d="M76 178q2-62 32-66 28 4 34 66z" fill="#2F6BC4"/>
+        <circle cx="112" cy="112" r="21" fill="none" stroke="#F7D36B" stroke-width="2.5"/>
+        <path d="M95 128q-2-31 17-31t19 31q-18 9-36 0z" fill="#4F8FE0"/>
+        <circle cx="115" cy="115" r="10" fill="#F1C7A3"/>
+        <!-- José -->
+        <path d="M184 178q4-64 28-70 26 6 32 70z" fill="#8A4B2D"/>
+        <circle cx="211" cy="96" r="21" fill="none" stroke="#F7D36B" stroke-width="2.5"/>
+        <circle cx="211" cy="97" r="12" fill="#E8B98F"/>
+        <path d="M199 99q2 22 12 22t12-22q-12 9-24 0zM199 95q1-13 12-13t12 13q-12-8-24 0z" fill="#5A3A24"/>
+        <path d="M244 180V98q0-12 11-10" fill="none" stroke="#D9A866" stroke-width="4" stroke-linecap="round"/>
+        <!-- Niño Jesús en el pesebre -->
+        <path d="M134 164l52 22M186 164l-52 22" stroke="#9A6A3A" stroke-width="6" stroke-linecap="round"/>
+        <path d="M124 154h72l-10 20h-52z" fill="#A9743F"/>
+        <path d="M124 154l-6-8M136 154l-2-11M150 154l3-9M172 154l-3-10M186 154l4-11M196 154l7-8" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="145" cy="144" r="15" fill="#F7D36B" opacity=".55"/>
+        <path d="M148 142q28-8 40 8-18 10-40 2z" fill="#FFF8EC"/>
+        <circle cx="145" cy="145" r="8" fill="#F1C7A3"/>
+        <!-- ovejita -->
+        <g fill="#F4EFE4"><circle cx="34" cy="166" r="11"/><circle cx="46" cy="163" r="11"/><circle cx="47" cy="172" r="10"/><circle cx="33" cy="173" r="9"/></g>
+        <circle cx="59" cy="162" r="7" fill="#4A3B32"/>
+        <path d="M34 181v9M47 181v9" stroke="#4A3B32" stroke-width="3" stroke-linecap="round"/>
+        <!-- burrito -->
+        <path d="M274 180v-26q0-14 16-14t14 14v26z" fill="#8D8A86"/>
+        <path d="M280 144l-6-20 12 15zM294 142l9-19 1 22z" fill="#8D8A86"/>
+        <ellipse cx="282" cy="158" rx="11" ry="8" fill="#C9C4BC"/>
+        <circle cx="284" cy="149" r="2" fill="#222"/>
+      </svg>
       <h2 id="hola"></h2>
       <div id="tapado">
-        <p>Acá está a quién le hacés el regalo de Navidad. Es secreto: miralo sin que nadie espíe.</p>
+        <p id="bajada"></p>
         <button class="btn grande" id="ver" type="button">Ver quién me tocó</button>
       </div>
       <div id="destapado" hidden aria-live="polite">
         <p>Te tocó regalarle a</p>
         <p class="elegido" id="elegido"></p>
-        <p>¡Feliz Navidad! 🎄</p>
+        <p id="saludo"></p>
+        <p class="versiculo">«Hoy les ha nacido un Salvador» <small>Lucas 2, 11</small></p>
         <button class="enlace" id="ocultar" type="button">Ocultar</button>
       </div>
     </section>
   </main>
 </div>
+<div class="velo" id="velo" hidden></div>
+<aside class="menu" id="menu" aria-label="Menú" inert>
+  <div class="row"><h2 class="grow">Ajustes</h2><button class="enlace" id="cerrarMenu" type="button">Cerrar</button></div>
+  <label for="tituloEvento"><strong>Título</strong></label>
+  <input type="text" id="tituloEvento" maxlength="40">
+  <fieldset>
+    <legend><strong>Estilo de la app y las tarjetas</strong></legend>
+    <label class="opcion"><input type="radio" name="estilo" value="estandar"> Estándar</label>
+    <label class="opcion"><input type="radio" name="estilo" value="navidad"> Navidad</label>
+  </fieldset>
+</aside>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
 
 <script src="app.js"></script>

@@ -1,4 +1,4 @@
-/* Amigo Invisible — Copyright (c) 2026 Felipe Manrique. Todos los derechos reservados. */
+/* Navidad en familia — Copyright (c) 2026 Felipe Manrique. Todos los derechos reservados. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -56,15 +56,24 @@
     return enlaces;
   }
 
-  const TITULO = 'Navidad en familia';
-  function ponerTitulo(t) { $('encabezado').textContent = t || TITULO; document.title = (t || TITULO) + ' · Amigo Invisible'; }
+  const TITULOS = { navidad: 'Navidad en familia', estandar: 'Sorteo en familia' };
+  function ponerTitulo(t, estilo) { $('encabezado').textContent = document.title = t || TITULOS[estilo]; }
+  function ponerEstilo(estilo) {
+    const navidad = estilo === 'navidad';
+    document.documentElement.dataset.estilo = estilo;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = navidad ? '#0F3D2E' : '#F2F2F7'; });
+    $('bajada').textContent = 'Acá está a quién le hacés el regalo' + (navidad ? ' de Navidad' : '') + '. Es secreto: miralo sin que nadie espíe.';
+    $('saludo').textContent = navidad ? '¡Feliz Navidad! 🎄' : '¡Que disfrutes elegirlo! 🎁';
+  }
 
   /* ---------- vista de quien recibe ---------- */
   function mostrarRegalo(token) {
     $('organizar').hidden = true; $('revelar').hidden = false;
     $('destapado').hidden = true; $('elegido').textContent = '';
     const t = location.hash.match(/[#&]t=([^&]+)/);
-    try { ponerTitulo(t ? decodeURIComponent(t[1]).slice(0, 40) : ''); } catch (e) { ponerTitulo(''); }
+    const estilo = /[#&]e=s(&|$)/.test(location.hash) ? 'estandar' : 'navidad';
+    ponerEstilo(estilo); abrirMenu(false); $('abrirMenu').hidden = true;
+    try { ponerTitulo(t ? decodeURIComponent(t[1]).slice(0, 40) : '', estilo); } catch (e) { ponerTitulo('', estilo); }
     let d;
     try { d = decodificar(token); } catch (e) {
       $('hola').textContent = 'Este enlace no funciona';
@@ -84,9 +93,11 @@
 
   function mensaje(p) {
     // El nombre va a la vista en el enlace, para no confundirlos cuando varios llegan al mismo número.
-    const url = location.origin + location.pathname + '#de=' + encodeURIComponent(p.nombre) + '&t=' + encodeURIComponent(estado.titulo || TITULO) + '&r=' + estado.enlaces[p.id];
+    const url = location.origin + location.pathname + '#de=' + encodeURIComponent(p.nombre) + '&t=' + encodeURIComponent(estado.titulo || TITULOS[estiloActual()]) +
+      (estiloActual() === 'estandar' ? '&e=s' : '&e=n') + '&r=' + estado.enlaces[p.id];
     const compartido = p.tel && estado.gente.some((x) => x.id !== p.id && x.tel === p.tel);
-    return '🎄 *' + (estado.titulo || TITULO) + '* 🎄\n\n¡Hola ' + p.nombre + '! 🎁 Ya se hizo el sorteo del Amigo Invisible.\n\n' +
+    const navidad = estiloActual() === 'navidad', adorno = navidad ? '🌟' : '🎁';
+    return adorno + ' *' + (estado.titulo || TITULOS[estiloActual()]) + '* ' + adorno + '\n\n¡Hola ' + p.nombre + '! Ya se hizo el sorteo de regalos' + (navidad ? ' de Navidad' : '') + '.\n\n' +
       (compartido ? 'A este número llega más de un enlace. Este es solo para *' + p.nombre + '*.\n\n' : '') +
       'Tocá el enlace de *' + p.nombre + '* para ver a quién le regalás (es secreto):\n' + url;
   }
@@ -238,16 +249,35 @@
     estado.enlaces = null; estado.enviados = {}; guardar(); pintar();
   };
 
+  /* ---------- menú lateral: título y estilo ---------- */
+  function estiloActual() { return estado.estilo === 'estandar' ? 'estandar' : 'navidad'; }
+  function vestir() {
+    const e = estiloActual();
+    ponerEstilo(e); ponerTitulo(estado.titulo, e);
+    $('tituloEvento').placeholder = TITULOS[e];
+    document.querySelector('input[name="estilo"][value="' + e + '"]').checked = true;
+  }
+  function abrirMenu(si) {
+    $('menu').classList.toggle('abierto', si); $('menu').inert = !si; $('velo').hidden = !si;
+    $('abrirMenu').setAttribute('aria-expanded', String(si));
+  }
+  $('abrirMenu').onclick = () => { abrirMenu(true); $('cerrarMenu').focus(); };
+  $('cerrarMenu').onclick = $('velo').onclick = () => { abrirMenu(false); $('abrirMenu').focus(); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirMenu(false); });
   $('tituloEvento').addEventListener('input', () => {
-    estado.titulo = $('tituloEvento').value.trim(); guardar(); ponerTitulo(estado.titulo); pintar();
+    estado.titulo = $('tituloEvento').value.trim(); guardar(); ponerTitulo(estado.titulo, estiloActual()); pintar();
   });
+  document.querySelectorAll('input[name="estilo"]').forEach((r) => r.addEventListener('change', () => {
+    estado.estilo = r.value; guardar(); vestir(); pintar();
+  }));
 
   function arrancar() {
     const m = location.hash.match(/[#&]r=([^&]+)/);
     if (m) return mostrarRegalo(m[1]);
     $('revelar').hidden = true; $('organizar').hidden = false;
-    $('tituloEvento').value = estado.titulo || TITULO;
-    ponerTitulo(estado.titulo);
+    $('abrirMenu').hidden = false;
+    $('tituloEvento').value = estado.titulo || '';
+    vestir();
     $('local').hidden = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     pintar();
   }

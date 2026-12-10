@@ -1,9 +1,9 @@
 {
-  "name": "Amigo Invisible",
-  "short_name": "Amigo Invisi",
-  "description": "Sorteo de Navidad por WhatsApp",
+  "name": "Navidad en familia",
+  "short_name": "Navidad",
+  "description": "Sorteo de regalos por WhatsApp",
   "lang": "es-AR",
-  "id": "/amigo-invisible/",
+  "id": "/navidad-en-familia/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
