@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Amigo Invisible — Copyright (c) 2026 Felipe Manrique. Todos los derechos reservados. -->
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D2E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F3D2E" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Amigo Invisible">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Amigo Invisible</title>
+<meta property="og:title" content="🎄 Tu Amigo Invisible">
+<meta property="og:image" content="https://felipemanrique.github.io/amigo-invisible/icons/icon-512.png">
+<meta property="og:description" content="Tocá para ver a quién le regalás. Es secreto.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div class="nieve" aria-hidden="true"></div>
+  <header class="cabecera">
+    <div class="luces" aria-hidden="true"></div>
+    <p class="adornos" aria-hidden="true">🎄 ⭐ 🎄</p>
+    <h1 id="encabezado">Navidad en familia</h1>
+    <p class="sub">Amigo Invisible</p>
+  </header>
+
+  <!-- Organizador -->
+  <main id="organizar" hidden>
+    <section class="card">
+      <label for="tituloEvento"><strong>Título</strong> <span class="muted">(lo podés cambiar)</span></label>
+      <input type="text" id="tituloEvento" maxlength="40" placeholder="Navidad en familia">
+    </section>
+    <section class="card" id="alta">
+      <h2>¿Quiénes juegan?</h2>
+      <label class="btn grande subir" for="captura">Cargar captura del grupo</label>
+      <input type="file" id="captura" accept="image/*" multiple class="oculto">
+      <p class="muted" id="leyendo" role="status" hidden></p>
+      <div id="revision" hidden>
+        <p class="muted">Revisá los nombres: corregí los que salieron mal y borrá lo que sobre.</p>
+        <div id="leidos"></div>
+        <button class="btn grande" type="button" id="confirmar">Agregar estos</button>
+        <button class="enlace" type="button" id="descartar">Descartar</button>
+      </div>
+      <p class="muted">O agregalos a mano:</p>
+      <form id="form" autocomplete="off" novalidate>
+        <input type="text" id="nombre" placeholder="Nombre (ej. Abuela Rosa)" maxlength="40" aria-label="Nombre">
+        <input type="tel" id="telefono" placeholder="Celular (opcional)" maxlength="22" aria-label="Celular">
+        <button class="btn" type="submit">Agregar</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2 id="titulo">Participantes</h2>
+      <p class="muted" id="ayuda"></p>
+      <ul class="list" id="lista"></ul>
+      <button class="btn grande" id="sortear" type="button">Sortear</button>
+      <button class="enlace" id="rehacer" type="button">Volver a sortear o cambiar la lista</button>
+    </section>
+    <p class="muted aviso" id="local" hidden>Estás en modo de prueba: los enlaces recién van a abrir en otros celulares cuando la app esté publicada.</p>
+  </main>
+
+  <!-- Quien recibe el enlace -->
+  <main id="revelar" hidden>
+    <section class="card regalo">
+      <div class="emoji" aria-hidden="true">🎁</div>
+      <h2 id="hola"></h2>
+      <div id="tapado">
+        <p>Acá está a quién le hacés el regalo de Navidad. Es secreto: miralo sin que nadie espíe.</p>
+        <button class="btn grande" id="ver" type="button">Ver quién me tocó</button>
+      </div>
+      <div id="destapado" hidden aria-live="polite">
+        <p>Te tocó regalarle a</p>
+        <p class="elegido" id="elegido"></p>
+        <p>¡Feliz Navidad! 🎄</p>
+        <button class="enlace" id="ocultar" type="button">Ocultar</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
