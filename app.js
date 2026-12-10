@@ -63,6 +63,7 @@
     document.documentElement.dataset.estilo = estilo;
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = navidad ? '#0F3D2E' : '#F2F2F7'; });
     $('bajada').textContent = 'Acá está a quién le hacés el regalo' + (navidad ? ' de Navidad' : '') + '. Es secreto: miralo sin que nadie espíe.';
+    $('frase').textContent = navidad ? 'Esta Navidad vas a sorprender a' : 'Vas a sorprender a';
     $('saludo').textContent = navidad ? '¡Feliz Navidad! 🎄' : '¡Que disfrutes elegirlo! 🎁';
   }
 
