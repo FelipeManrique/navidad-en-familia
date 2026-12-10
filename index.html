@@ -57,7 +57,10 @@
       </form>
     </section>
     <section class="card">
-      <h2 id="titulo">Participantes</h2>
+      <div class="row">
+        <h2 id="titulo" class="grow">Participantes</h2>
+        <button class="enlace" id="quitarTodos" type="button" hidden>Quitar todos</button>
+      </div>
       <p class="muted" id="ayuda"></p>
       <ul class="list" id="lista"></ul>
       <button class="btn grande" id="sortear" type="button">Sortear</button>
@@ -131,6 +134,7 @@
     <label class="opcion"><input type="radio" name="estilo" value="estandar"> Estándar</label>
     <label class="opcion"><input type="radio" name="estilo" value="navidad"> Navidad</label>
   </fieldset>
+  <button class="btn grande" id="nuevoSorteo" type="button">Nuevo sorteo</button>
 </aside>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
 

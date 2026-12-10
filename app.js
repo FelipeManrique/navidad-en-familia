@@ -120,6 +120,7 @@
     $('alta').hidden = hecho;
     $('sortear').hidden = hecho; $('rehacer').hidden = !hecho;
     $('sortear').disabled = n < 3;
+    $('quitarTodos').hidden = hecho || !n;
     const enviados = estado.gente.filter((p) => estado.enviados[p.id]).length;
     $('titulo').textContent = hecho ? 'Mandale a cada uno' : 'Participantes' + (n ? ' (' + n + ')' : '');
     $('ayuda').textContent = hecho
@@ -244,9 +245,21 @@
     guardar(); pintar(); $('form').reset(); $('nombre').focus();
   });
   $('sortear').onclick = () => { estado.enlaces = sortear(estado.gente); estado.enviados = {}; guardar(); pintar(); scrollTo(0, 0); };
-  $('rehacer').onclick = () => {
-    if (Object.keys(estado.enviados).length && !confirm('Ya mandaste mensajes. Si volvés a sortear, esos enlaces quedan viejos y hay que mandarles a todos de nuevo. ¿Seguir?')) return;
+  // Deshace el sorteo y deja la lista, para cambiarla o sortear otra vez.
+  function deshacerSorteo() {
+    if (Object.keys(estado.enviados).length && !confirm('Ya mandaste mensajes. Si volvés a sortear, esos enlaces quedan viejos y hay que mandarles a todos de nuevo. ¿Seguir?')) return false;
     estado.enlaces = null; estado.enviados = {}; guardar(); pintar();
+    return true;
+  }
+  $('rehacer').onclick = deshacerSorteo;
+  $('nuevoSorteo').onclick = () => {
+    if (!estado.enlaces) { abrirMenu(false); return toast('Todavía no hay sorteo. Cargá la lista y tocá Sortear.'); }
+    if (!Object.keys(estado.enviados).length && !confirm('¿Empezar un sorteo nuevo? La lista de participantes se mantiene.')) return;
+    if (deshacerSorteo()) { abrirMenu(false); scrollTo(0, 0); toast('Listo. Revisá la lista y tocá Sortear.'); }
+  };
+  $('quitarTodos').onclick = () => {
+    if (!confirm('¿Quitar a los ' + estado.gente.length + ' participantes?')) return;
+    estado.gente = []; estado.enviados = {}; guardar(); pintar();
   };
 
   /* ---------- menú lateral: título y estilo ---------- */
