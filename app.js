@@ -93,6 +93,17 @@
 
   function el(tag, clase, texto) { const e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
 
+  // El sorteo va atado a la persona, no al número: corregirlo no cambia a quién le regala.
+  function cambiarNumero(p) {
+    const r = prompt('Número de ' + p.nombre + ' (dejalo vacío para elegir el chat al enviar)', p.tel ? '+' + p.tel : '');
+    if (r === null) return;
+    const tel = r.trim() ? normalizar(r) : '';
+    if (tel === null) return toast('Revisá el número: característica + número, sin 0 ni 15');
+    if (tel === p.tel) return;
+    p.tel = tel; delete estado.enviados[p.id];
+    guardar(); pintar(); toast('Número cambiado. El sorteo sigue igual.');
+  }
+
   function pintar() {
     const hecho = !!estado.enlaces, n = estado.gente.length;
     $('alta').hidden = hecho;
@@ -108,6 +119,10 @@
     estado.gente.forEach((p) => {
       const li = el('li'), datos = el('span', 'grow');
       datos.append(el('strong', '', p.nombre), el('small', 'muted', p.tel ? '+' + p.tel : 'Elegís el chat al enviar'));
+      const c = el('button', 'enlace cambiar', 'Cambiar número'); c.type = 'button';
+      c.setAttribute('aria-label', 'Cambiar el número de ' + p.nombre);
+      c.onclick = () => cambiarNumero(p);
+      datos.append(c);
       li.append(datos);
       if (hecho) {
         const ya = !!estado.enviados[p.id];

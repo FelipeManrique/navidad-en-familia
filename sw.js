@@ -1,6 +1,6 @@
 /* Amigo Invisible — Copyright (c) 2026 Felipe Manrique. Todos los derechos reservados. */
 // Cache de la cáscara para abrir sin señal. SUBIR VERSION EN CADA CAMBIO (si no, los teléfonos nunca lo reciben).
-const VERSION = 'amigo-invisible-v1.4.0';
+const VERSION = 'amigo-invisible-v1.5.0';
 const PREFIJO = 'amigo-invisible-v';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-32.png', 'icons/icon-maskable-512.png', 'apple-touch-icon.png'];
 
