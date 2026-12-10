@@ -203,7 +203,6 @@ html:root { color-scheme: light; }
 main { position: relative; z-index: 1; }
 .cabecera { position: relative; z-index: 1; text-align: center; color: var(--tinta); padding: calc(env(safe-area-inset-top) + 28px) 56px 0; }
 .cabecera h1 { margin: 4px 0 0; font-size: 32px; line-height: 38px; color: var(--titulo); overflow-wrap: anywhere; }
-.cabecera .sub { margin: 4px 0 0; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
 .adornos { margin: 0; font-size: 22px; }
 .aviso { color: var(--tinta); }
 .card { border: 2px solid var(--borde); }
