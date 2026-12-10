@@ -260,3 +260,5 @@ html:root[data-estilo="navidad"] {
 /* aviso: letra blanca sobre fondo oscuro en los dos estilos */
 .toast, .toast span { color: #fff; }
 .toast { background: #1F1F22; }
+.monto { margin: 8px 0; padding: 12px; border: 2px dashed var(--accent); border-radius: 14px; }
+.monto strong { display: block; font-size: 24px; }
