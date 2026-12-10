@@ -133,74 +133,78 @@
     return true;
   }
 
-  /* ---------- captura del grupo ----------
-     El texto se lee en el propio celular (Tesseract.js); la imagen no se sube a ningún lado. */
-  let lector;
-  function cargarLector() {
-    return lector || (lector = new Promise((ok, mal) => {
-      const s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-      s.onload = ok; s.onerror = () => { lector = null; s.remove(); mal(new Error('sin conexión')); };
-      document.head.append(s);
-    }));
+  /* ---------- lista pegada ----------
+     Acepta: "Ana 264…", "264… Ana", "Ana y Juan 264…", "Ana, Juan: 264…",
+     nombres en renglones separados con el número debajo (o arriba), y nombres sin número.
+     Un renglón en blanco corta el grupo. */
+  function nombresEn(txt) {
+    return txt
+      .replace(/^\s*(\d{1,2}\s*[.)]\s+|[•*·▪‣-]\s*)/, '')            // viñetas y numeración
+      .replace(/\b(cel(ular)?|tel([eé]fono)?|n[uú]mero|whats?app|wsp)\b\s*[.:]?/gi, ' ')
+      .split(/\s*(?:[,;\/&+|\t:=()\[\]]|\s[-–—]\s|(?<=\s|^)[ye](?=\s|$))\s*/i)
+      .map((n) => n.replace(/^[^\p{L}\d]+|[^\p{L}\d.]+$/gu, '').replace(/\s+/g, ' ').slice(0, 40))
+      .filter((n) => /\p{L}/u.test(n));
   }
-  async function preparar(archivo) {       // gris y, si la captura es en modo oscuro, invertida
-    const img = await createImageBitmap(archivo);
-    const k = Math.min(2, 1400 / img.width), c = document.createElement('canvas');
-    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-    const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
-    const d = g.getImageData(0, 0, c.width, c.height), px = d.data;
-    let suma = 0;
-    for (let i = 0; i < px.length; i += 4) { const v = .3 * px[i] + .59 * px[i + 1] + .11 * px[i + 2]; px[i] = px[i + 1] = px[i + 2] = v; suma += v; }
-    if (suma / (px.length / 4) < 110) for (let i = 0; i < px.length; i += 4) px[i] = px[i + 1] = px[i + 2] = 255 - px[i];
-    g.putImageData(d, 0, 0);
-    return c;
-  }
-  const SOBRA = /(miembros|participantes|admin|a[ñn]adir|agregar|invitar|enlace|buscar|ver todo|salir del grupo|reportar|disponible|hey there|^t[úu]$|^you$)/i;
-  function nombresDe(lineas) {             // en cada fila del grupo, el nombre es el primer renglón; abajo va el estado
-    const out = []; let fin = -Infinity;
-    for (const l of lineas) {
-      const alto = l.bbox.y1 - l.bbox.y0, pegada = l.bbox.y0 - fin < alto * .9;
-      fin = l.bbox.y1;
-      if (pegada) continue;
-      // se descartan restos de la foto de perfil: símbolos o letras sueltas al principio y al final
-      const t = l.text.replace(/admin\.?( del grupo)?.*$/i, '').trim()
-        .replace(/^([^\p{L}+\d]+|\p{L}{1}\s+|\d{1,2}\s+)+/u, '').replace(/[^\p{L}\d).]+$/u, '');
-      if ((t.match(/\p{L}/gu) || []).length < 2 || t.length > 40 || SOBRA.test(t)) continue;
-      out.push(t);
+  function leerLista(texto) {
+    const out = [];
+    let sueltos = [];      // nombres que todavía esperan un número de abajo
+    let deArriba = '';     // número que vino solo, antes de sus nombres
+    for (const renglon of texto.split(/\r?\n/)) {
+      if (!renglon.trim()) { sueltos = []; deArriba = ''; continue; }
+      const nums = [...renglon.matchAll(/\+?\(?\d[\d ().\-–]{5,}\d/g)].filter((m) => m[0].replace(/\D/g, '').length >= 8);
+      const trozos = []; let desde = 0;
+      for (const m of nums) { trozos.push(renglon.slice(desde, m.index)); desde = m.index + m[0].length; }
+      trozos.push(renglon.slice(desde));
+      const grupos = trozos.map(nombresEn);
+      const sumarA = (nombres, tel) => nombres.map((nombre) => { const p = { nombre, tel }; out.push(p); return p; });
+
+      if (!nums.length) {                       // solo nombres
+        const nuevos = sumarA(grupos[0], deArriba);
+        if (!deArriba) sueltos.push(...nuevos);
+      } else if (grupos.every((g) => !g.length)) {   // solo número
+        const tel = nums[0][0].trim();
+        if (sueltos.length) { sueltos.forEach((p) => { p.tel = tel; }); sueltos = []; deArriba = ''; }
+        else deArriba = tel;
+      } else {                                  // nombres y número en el mismo renglón
+        const numeroPrimero = !grupos[0].length;
+        nums.forEach((m, i) => sumarA(grupos[numeroPrimero ? i + 1 : i], m[0].trim()));
+        if (!numeroPrimero) sumarA(grupos[nums.length], nums[nums.length - 1][0].trim());
+        sueltos = []; deArriba = '';
+      }
     }
     return out;
   }
-  function filaLeida(nombre) {
-    const f = el('div', 'row'), i = el('input', 'grow'), q = el('button', 'enlace', 'Borrar');
-    i.type = 'text'; i.value = nombre; i.maxLength = 40; i.setAttribute('aria-label', 'Nombre leído');
-    q.type = 'button'; q.onclick = () => f.remove();
-    f.append(i, q); return f;
+  /* fin lista pegada */
+
+  function filaLeida(p) {
+    const f = el('div', 'leida'), n = el('input'), t = el('input'), q = el('button', 'enlace', 'Borrar');
+    n.type = 'text'; n.value = p.nombre; n.maxLength = 40; n.className = 'n'; n.setAttribute('aria-label', 'Nombre');
+    t.type = 'tel'; t.value = p.tel; t.maxLength = 22; t.className = 't'; t.placeholder = 'Sin número'; t.setAttribute('aria-label', 'Celular');
+    q.type = 'button'; q.onclick = () => { f.remove(); $('revision').hidden = !$('leidos').children.length; };
+    f.append(n, t, q); return f;
   }
-  $('captura').addEventListener('change', async () => {
-    const archivos = [...$('captura').files]; $('captura').value = '';
-    if (!archivos.length) return;
-    $('leyendo').hidden = false; $('leyendo').textContent = 'Leyendo la captura… la primera vez tarda un poco.';
-    let worker;
-    try {
-      await cargarLector();
-      worker = await window.Tesseract.createWorker('spa');
-      const nombres = [];
-      for (const a of archivos) nombres.push(...nombresDe((await worker.recognize(await preparar(a))).data.lines));
-      if (!nombres.length) toast('No encontré nombres. Probá con otra captura o cargalos a mano.');
-      [...new Set(nombres)].forEach((n) => $('leidos').append(filaLeida(n)));
-      $('revision').hidden = !$('leidos').children.length;
-    } catch (e) {
-      toast('No pude leer la imagen. Revisá la conexión o cargalos a mano.');
-    } finally {
-      $('leyendo').hidden = true;
-      if (worker) worker.terminate();
-    }
-  });
   function cerrarRevision() { $('leidos').textContent = ''; $('revision').hidden = true; }
-  $('confirmar').onclick = () => {
-    $('leidos').querySelectorAll('input').forEach((i) => { const n = i.value.trim(); if (n) sumar(n, ''); });
-    guardar(); pintar(); cerrarRevision();
+  $('leer').onclick = () => {
+    const lista = leerLista($('pegado').value);
+    if (!lista.length) return toast('No encontré nombres en la lista');
+    cerrarRevision();
+    lista.forEach((p) => $('leidos').append(filaLeida(p)));
+    $('revision').hidden = false;
+    $('revision').scrollIntoView({ block: 'start' });
+  };
+  $('confirmar').onclick = () => {          // las filas con problemas quedan para corregir
+    let problema = '';
+    [...$('leidos').children].forEach((f) => {
+      const nombre = f.querySelector('.n').value.trim(), crudo = f.querySelector('.t').value.trim();
+      const tel = crudo ? normalizar(crudo) : '';
+      if (!nombre) return f.remove();
+      if (tel === null) { problema = 'Revisá el número de ' + nombre; return; }
+      if (!sumar(nombre, tel)) { problema = nombre + ' ya está. Sumale el apellido o borralo.'; return; }
+      f.remove();
+    });
+    guardar(); pintar();
+    if (problema) return toast(problema);
+    cerrarRevision(); $('pegado').value = '';
   };
   $('descartar').onclick = cerrarRevision;
 

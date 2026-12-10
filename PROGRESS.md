@@ -6,9 +6,9 @@
 ## Decisiones y por qué
 - Sin servidor: el resultado viaja en el # del enlace (ofuscado, no cifrado fuerte).
 - Envío manual por wa.me desde el WhatsApp del organizador (sin API paga). Teléfono opcional.
-- Nombres desde captura del grupo con Tesseract.js en el propio celular.
+- Carga pegando una lista (nombres y números, varios por número). La lectura de capturas se sacó a pedido (v1.4).
 - Sin límite de aperturas del enlace (la gente grande lo vuelve a abrir).
 - Publicada: https://felipemanrique.github.io/amigo-invisible/
 
 ## Qué falta
-- [ ] Probar con una captura real del grupo y enviar desde un celular real.
+- [ ] Probar con la lista real y enviar desde un celular real.

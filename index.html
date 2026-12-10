@@ -42,11 +42,11 @@
     </section>
     <section class="card" id="alta">
       <h2>¿Quiénes juegan?</h2>
-      <label class="btn grande subir" for="captura">Cargar captura del grupo</label>
-      <input type="file" id="captura" accept="image/*" multiple class="oculto">
-      <p class="muted" id="leyendo" role="status" hidden></p>
+      <label for="pegado" class="muted">Pegá tu lista con nombres y números. Si varios comparten número, ponelos juntos.</label>
+      <textarea id="pegado" rows="6" placeholder="Abuela Rosa 264 412 3456&#10;Felipe y Juan 264 555 1234&#10;Tío Pepe, 264 555 9999"></textarea>
+      <button class="btn grande" type="button" id="leer">Cargar lista</button>
       <div id="revision" hidden>
-        <p class="muted">Revisá los nombres: corregí los que salieron mal y borrá lo que sobre.</p>
+        <p class="muted">Revisá que cada nombre tenga su número. El número puede quedar vacío.</p>
         <div id="leidos"></div>
         <button class="btn grande" type="button" id="confirmar">Agregar estos</button>
         <button class="enlace" type="button" id="descartar">Descartar</button>
